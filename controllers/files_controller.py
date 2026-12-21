@@ -88,8 +88,7 @@ def upload_file():
 
         sb_client = current_app.config.get('SERVICE_BUS_CLIENT')
         if sb_client:
-            with sb_client:
-                sender = sb_client.get_queue_sender(queue_name='print-queue')
+            with sb_client.get_queue_sender(queue_name='print-queue') as sender:
                 sender.send_messages([{'body': json.dumps(message)}])
 
             print(
